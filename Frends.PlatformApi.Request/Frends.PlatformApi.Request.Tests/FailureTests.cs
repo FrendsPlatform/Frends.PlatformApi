@@ -46,8 +46,50 @@ internal class FailureTests
         {
             using var client = await listener.AcceptTcpClientAsync(timeout.Token);
             await using var stream = client.GetStream();
+            await ReadRequestAsync(stream, timeout.Token);
             var response = Encoding.ASCII.GetBytes("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
             await stream.WriteAsync(response, timeout.Token);
+        }
+
+        static async Task ReadRequestAsync(NetworkStream stream, CancellationToken cancellationToken)
+        {
+            var header = new MemoryStream();
+            var buffer = new byte[1];
+            var headerTerminator = new byte[] { 13, 10, 13, 10 };
+            var matched = 0;
+
+            while (matched < headerTerminator.Length)
+            {
+                var bytesRead = await stream.ReadAsync(buffer, cancellationToken);
+                if (bytesRead == 0)
+                    throw new EndOfStreamException("The client closed the connection before sending the request headers.");
+
+                header.WriteByte(buffer[0]);
+                matched = buffer[0] == headerTerminator[matched]
+                    ? matched + 1
+                    : buffer[0] == headerTerminator[0] ? 1 : 0;
+            }
+
+            var contentLength = 0;
+            var headers = Encoding.ASCII.GetString(header.ToArray()).Split("\r\n");
+            foreach (var line in headers)
+            {
+                if (line.StartsWith("Content-Length:", StringComparison.OrdinalIgnoreCase))
+                {
+                    contentLength = int.Parse(line["Content-Length:".Length..].Trim());
+                    break;
+                }
+            }
+
+            var bodyBuffer = new byte[8192];
+            while (contentLength > 0)
+            {
+                var bytesRead = await stream.ReadAsync(bodyBuffer.AsMemory(0, Math.Min(contentLength, bodyBuffer.Length)), cancellationToken);
+                if (bytesRead == 0)
+                    throw new EndOfStreamException("The client closed the connection before sending the complete request body.");
+
+                contentLength -= bytesRead;
+            }
         }
     }
 }
