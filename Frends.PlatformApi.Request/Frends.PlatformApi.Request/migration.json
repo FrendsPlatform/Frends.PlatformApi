@@ -1,0 +1,18 @@
+[
+  {
+    "Task": "Frends.PlatformApi.Request",
+    "Migrations": [
+      {
+        "Version": "2.0.0",
+        "Description": "Migrate from 1.x: ThrowExceptionOnError renamed to ThrowErrorOnFailure",
+        "Migration": [
+          {
+            "Type": "Copy",
+            "Source": "Options.ThrowExceptionOnError",
+            "Target": "Options.ThrowErrorOnFailure"
+          }
+        ]
+      }
+    ]
+  }
+]

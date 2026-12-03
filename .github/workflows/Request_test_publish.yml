@@ -1,23 +1,29 @@
-name: Request_build_main
+name: Request test publish
+permissions:
+  contents: read
 
 on:
   push:
-    branches:
+    branches-ignore:
       - main
     paths:
       - 'Frends.PlatformApi.Request/**'
+      - '.github/workflows/Request*.yml'
   workflow_dispatch:
 
 jobs:
-  build:
-    uses: FrendsPlatform/FrendsTasks/.github/workflows/linux_build_main.yml@main
+  work_push:
+    uses: FrendsPlatform/FrendsTasks/.github/workflows/official_task_pipeline.yml@main
     with:
+      workflow_mode: work
+      os: all
       workdir: Frends.PlatformApi.Request
       env_var_name_1: APPLICATION_ID
       env_var_name_2: CLIENT_SECRET
       env_var_name_3: TENANT_URL
     secrets:
       badge_service_api_key: ${{ secrets.BADGE_SERVICE_API_KEY }}
+      target_feed_api_key: ${{ secrets.TASKS_TEST_FEED_API_KEY }}
       env_var_value_1: ${{ secrets.APPLICATION_ID }}
       env_var_value_2: ${{ secrets.CLIENT_SECRET }}
       env_var_value_3: ${{ secrets.TENANT_URL }}

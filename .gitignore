@@ -9,6 +9,8 @@
 *.user
 *.userosscache
 *.sln.docstates
+CoverageReport/
+.env
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
