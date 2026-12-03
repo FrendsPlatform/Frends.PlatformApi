@@ -67,7 +67,7 @@ public static class PlatformApi
         }
     }
 
-    private static Result Failure(string message, dynamic additionalInfo)
+    private static Result Failure(string message, object additionalInfo)
     {
         return new Result
         {

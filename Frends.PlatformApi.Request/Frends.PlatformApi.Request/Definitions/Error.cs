@@ -14,6 +14,6 @@ public class Error
     /// <summary>
     /// Additional information about the error, such as the exception or the failed HTTP response.
     /// </summary>
-    /// <example>object { Exception AdditionalInfo }</example>
-    public Exception AdditionalInfo { get; set; }
+    /// <example>object { object AdditionalInfo }</example>
+    public object AdditionalInfo { get; set; }
 }
