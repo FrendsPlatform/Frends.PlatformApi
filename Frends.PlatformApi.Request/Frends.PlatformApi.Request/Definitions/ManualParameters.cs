@@ -8,7 +8,7 @@ using System.ComponentModel;
 public class ManualParameters
 {
     /// <summary>
-    /// Gets or sets name of the parameter.
+    /// Name of the parameter.
     /// </summary>
     /// <example>foo.</example>
     public string Key { get; set; }
