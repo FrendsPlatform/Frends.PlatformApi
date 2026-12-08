@@ -14,6 +14,24 @@ using RestSharp;
 [TestFixture]
 internal class FailureTests
 {
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task Exception_Is_Thrown_Or_Returned_As_AdditionalInfo(bool throwOnFailure)
+    {
+        var input = new Input { Url = string.Empty, Token = "test", Method = Methods.Get };
+        var options = new Options { Timeout = 10, ThrowErrorOnFailure = throwOnFailure };
+
+        if (throwOnFailure)
+        {
+            await Assert.ThrowsAsync<ArgumentNullException>(async () => await PlatformApi.Request(input, options, CancellationToken.None));
+            return;
+        }
+
+        var result = await PlatformApi.Request(input, options, CancellationToken.None);
+        Assert.That(result.Success, Is.False);
+        Assert.That(result.Error.AdditionalInfo, Is.InstanceOf<ArgumentNullException>());
+    }
+
     [TestCase(Methods.Get)]
     [TestCase(Methods.Post)]
     public async Task Failed_Request_Returns_Http_Response_In_Error(Methods method)

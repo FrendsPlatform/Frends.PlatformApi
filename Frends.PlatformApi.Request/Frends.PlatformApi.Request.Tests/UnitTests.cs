@@ -69,9 +69,8 @@ internal class UnitTests : TestBase
         var path = Path.Join(DownloadPath + $"Test_Get_processes_export_{Guid.NewGuid().ToString("N")[..4]}");
         input.DownloadPath = path;
         input.Url = TenantUrl + $"api/v1/processes/{Guid.NewGuid()}/export";
-        var ret = await PlatformApi.Request(input, options, CancellationToken.None);
-        Assert.That(ret.Success, Is.False);
-        Assert.That(ret.Error.Message, Does.Contain("There is no data to write to the file."));
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(async () => await PlatformApi.Request(input, options, CancellationToken.None));
+        Assert.That(ex.Message, Does.Contain("There is no data to write to the file."));
     }
 
     [Test]
