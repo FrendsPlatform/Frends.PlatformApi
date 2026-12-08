@@ -12,8 +12,8 @@ public class Error
     public string Message { get; set; }
 
     /// <summary>
-    /// Additional information about the error, such as the exception or the failed HTTP response.
+    /// Additional information about the error, the exception that caused the failure.
     /// </summary>
-    /// <example>object { object AdditionalInfo }</example>
-    public object AdditionalInfo { get; set; }
+    /// <example>System.Exception</example>
+    public Exception AdditionalInfo { get; set; }
 }

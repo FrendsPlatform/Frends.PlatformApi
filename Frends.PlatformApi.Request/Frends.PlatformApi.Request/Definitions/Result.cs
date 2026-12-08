@@ -20,6 +20,6 @@ public class Result
     /// <summary>
     /// Gets or sets the error that occurred during Task execution.
     /// </summary>
-    /// <example>object { string Message, dynamic AdditionalInfo }</example>
+    /// <example>object { string Message, Exception AdditionalInfo }</example>
     public Error Error { get; set; }
 }

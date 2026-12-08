@@ -40,7 +40,8 @@ internal class FailureTests
 
         Assert.That(result.Success, Is.False);
         Assert.That(result.Error.Message, Is.EqualTo("Request failed with status code 404."));
-        Assert.That(result.Error.AdditionalInfo, Is.InstanceOf<RestResponse>());
+        Assert.That(result.Error.AdditionalInfo, Is.InstanceOf<System.Net.Http.HttpRequestException>());
+        Assert.That(((System.Net.Http.HttpRequestException)result.Error.AdditionalInfo).StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
 
         async Task RespondWithNotFound()
         {
