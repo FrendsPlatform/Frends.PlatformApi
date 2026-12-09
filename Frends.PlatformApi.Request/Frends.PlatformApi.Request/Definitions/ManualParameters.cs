@@ -1,4 +1,4 @@
-﻿namespace Frends.PlatformApi.Request.Definitions;
+namespace Frends.PlatformApi.Request.Definitions;
 
 using System.ComponentModel;
 
@@ -8,19 +8,19 @@ using System.ComponentModel;
 public class ManualParameters
 {
     /// <summary>
-    /// Gets or sets name of the parameter.
+    /// Name of the parameter.
     /// </summary>
     /// <example>foo.</example>
     public string Key { get; set; }
 
     /// <summary>
-    /// Gets or sets value for the parameter.
+    /// The Value for the parameter.
     /// </summary>
     /// <example>bar.</example>
     public string Value { get; set; }
 
     /// <summary>
-    /// Gets or sets parameter type.
+    /// The Parameter type.
     /// GetOrPost = Parameter that will added to the QueryString for GET, DELETE, OPTIONS and HEAD requests; and form for POST and PUT requests.
     /// UrlSegment = Parameter that will be added to part of the url by replacing a {placeholder} within the absolute path.
     /// HttpHeader = Parameter that will be added as a request header.
